@@ -1,7 +1,4 @@
 ---
-import AppLayout from '../../layouts/AppLayout.astro';
-import BuyerLive from '../../components/BuyerLive.astro';
+import BuyerOrders from '../../components/BuyerOrders.astro';
 ---
-<AppLayout role="buyer" username="Loading…" section="My Order History" heading="My Order History" subtitle="View completed orders, receipts and reviews.">
-  <BuyerLive screen="history" />
-</AppLayout>
+<BuyerOrders initialTab="history" />
