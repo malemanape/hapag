@@ -3,7 +3,6 @@
 import type { Role } from './types';
 import type { IconName } from './icons';
 
-
 export interface NavItem {
   label: string;
   href: string;
@@ -13,18 +12,15 @@ export interface NavItem {
   /** What the count counts, read out after it: "3 unread". */
   countNoun?: string;
 }
-
 const buyerNav: NavItem[] = [
   { label: 'Shop', href: '/buyer/shop', icon: 'bag' },
   { label: 'Wishlist', href: '/buyer/wishlist', icon: 'heart' },
   { label: 'View Cart', href: '/buyer/cart', icon: 'cart' },
-  { label: 'My Pending Orders', href: '/buyer/pending', icon: 'clock'},
-  { label: 'My Order History', href: '/buyer/history', icon: 'receipt' },
+  { label: 'My Orders', href: '/buyer/orders', icon: 'receipt' },
   { label: 'Notifications', href: '/buyer/notifications', icon: 'bell' },
   { label: 'My Profile', href: '/buyer/profile', icon: 'user' },
   { label: 'Help & FAQ', href: '/buyer/help', icon: 'help' },
 ];
-
 const sellerNav: NavItem[] = [
   { label: 'Overview', href: '/seller', icon: 'grid' },
   { label: 'Analytics', href: '/seller/analytics', icon: 'chart' },
@@ -38,7 +34,6 @@ const sellerNav: NavItem[] = [
   { label: 'My Profile', href: '/seller/profile', icon: 'user' },
   { label: 'Help & FAQ', href: '/seller/help', icon: 'help' },
 ];
-
 const partnerNav: NavItem[] = [
   { label: 'Surplus Board', href: '/partner', icon: 'bag' },
   { label: 'My Orders', href: '/partner/orders', icon: 'receipt' },
@@ -46,7 +41,6 @@ const partnerNav: NavItem[] = [
   { label: 'Organization Profile', href: '/partner/profile', icon: 'store' },
   { label: 'Help & FAQ', href: '/partner/help', icon: 'help' },
 ];
-
 const adminNav: NavItem[] = [
   { label: 'User Management', href: '/admin', icon: 'users' },
   { label: 'Pending Approvals', href: '/admin/approvals', icon: 'user-check' },
@@ -56,7 +50,6 @@ const adminNav: NavItem[] = [
   { label: 'Notifications', href: '/admin/notifications', icon: 'bell' },
   { label: 'Help & FAQ', href: '/admin/help', icon: 'help' },
 ];
-
 export function navFor(role: Role): NavItem[] {
   if (role === 'buyer') return buyerNav;
   if (role === 'seller') return sellerNav;
@@ -70,7 +63,6 @@ export const roleLabel: Record<Role, string> = {
   partner: 'Partner',
   admin: 'Administrator',
 };
-
 /** Where each role's notification centre lives. */
 export const notificationsHref: Record<Role, string> = {
   buyer: '/buyer/notifications',
@@ -78,4 +70,3 @@ export const notificationsHref: Record<Role, string> = {
   partner: '/partner/notifications',
   admin: '/admin/notifications',
 };
-
